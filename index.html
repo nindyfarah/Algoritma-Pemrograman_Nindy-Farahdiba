@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<!--Deklarasi tipe dokumen yang diletakkan paling atas pada file HTML-->
+
+<html lang="id">
+<!--Awal dokumen HTML yang digunakan sebagai wadah utama untuk semua elemen HTML-->
+<!--Bagian lang="id" merupakan atribut bahasa yang menggunakan bahasa Indonesia-->
+
+<head>
+<!--Bagian pertama dari elemen <html> yang berfungsi untuk menyimpan informasi mengenai dokumen web-->
+    <meta charset="UTF-8">
+    <!--Menentukan sistem pengkodean karakter atau character encoding yang digunakan oleh halaman HTML-->
+    <!--Bagiian UTF-8 berarti browser yang ada harus membaca dan menampilkan semua teks dalam halaman menggunakan standar pengkodean UTF-8-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--Mengatur bagaimana halaman web yang ditampilkan di layar-->
+    <!--Bagian name="viewport" digunakan untuk mengatur viewport halaman-->
+    <!--Bagian content="width=device-width digunakan untuk membuat halaman menyesuaikan ukuran ukuran perangkat-->
+    <!--Bagian initial-scale=1.0" digunakan untuk mengatur tingkat pembesaran awal halaman saat pertama kali dibuka-->
+    <title>Sistem Informasi Statistik</title>
+    <!--Digunakan untuk menentukan judul dari halaman web-->
+    <!--Browser akan mengenali halaman dengan nama "Sistem Informasi Statistik"-->
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 90%;
+            margin: 20px auto;
+            border: 3px solid black;
+        }
+
+        .contentwrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 15px;
+            border-bottom: 3px solid black;
+            background-color: #0059b3; 
+            color: white; 
+        }
+
+        .marquee {
+            background-color: #003f88;  
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            padding: 8px 0;
+            border-bottom: 3px solid black;
+            text-shadow: 1px 1px 2px black;
+        }
+
+        .logo img {
+            width: 180px;
+            height: auto;
+        }
+
+        .judul {
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .judul h1 {
+            margin: 0;
+            font-size: 40px;
+            font-weight: 700;
+        }
+
+        .judul h2 {
+            margin: 5px 0 0 0;
+            font-size: 25px;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .list-tabel-wrapper {
+            display: flex;
+            width: 100%;
+        }
+
+        .list {
+            width: 25%;
+            color: white; 
+            border-right: 3px solid black;
+            background-color: #033084;
+        }
+
+        .list ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .list li {
+            padding: 12px 20px;
+            border-bottom: 1px solid #ccc;
+            cursor: pointer;
+        }
+
+        .list li:hover {
+            background-color: #e0e0e0;
+        }
+
+        .tabel {
+            width: 75%;
+            padding: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            border: 2px solid black;
+        }
+
+        th, td {
+            border: 1.5px solid black;
+            padding: 6px 10px;
+        }
+
+        th {
+            background-color: #008dce;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        p {
+        text-align: justify;
+        }
+
+        h2 {
+        text-align: center;
+        }
+
+        .footer {
+            border-top: 3px solid black;
+            text-align: center;
+            padding: 20px;
+            background-color: #0059b3;
+            color: white;
+        }
+
+        .footer img {
+            width: 200px;
+            height: auto;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .footer h3 {
+            margin: 5px 0;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .footer p {
+            margin: 3px 0;
+            font-size: 14px;
+            color: white;
+        }
+
+        .footer video {
+            width: 1450px; 
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        
+    </style>
+    <!--Digunakan untuk menulis aturan CSS yang akan digunakan-->
+    <!--Bagian body digunakan artinya menargetkan seluruh isi halaman-->
+    <!--Bagian font-family dan sans-serif menentukan jenis huruf utama halaman-->
+    <!--Bagian margin dan padding menghapus ruang kosong di luar tepi halaman dan di dalam batas halaman-->
+    <!--Bagian .container digunakan sebagai selector class yang menargetkan elemen dengan class="container"-->
+    <!--Bagian width digunakan untuk menentukan lebar area konten dibandingkan lebar layar-->
+    <!--Bagian margin digunakan untuk memberikan jarak vertikal dan memusatkan kontainer di tengah secara horizontal-->
+    <!--Bagian border digunakan untuk memberikan garis tepi di sekeliling container-->
+    <!--Bagian .contentwrapper merupakan class selector untuk elemen pembungkus konten-->
+    <!--Bagian display: flex; digunakan untuk menjadikan isi sejajar secara horizontal-->
+    <!--Bagian align-items: center; digunakan untuk meratakan isi secara vertikal di tengah-->
+    <!--Bagian justify-content: center; digunakan untuk memusatkan isi secara horizontal-->
+    <!--Bagian gap digunakan untuk memberi jarak-->
+    <!--Bagian padding digunakan untuk menambah ruang dalam di sekeliling isi-->
+    <!--Bagian border bottom digunakan untuk memberi garis batas bawah-->
+    <!--Bagian background-color digunakan untuk memberi warna latar-->
+    <!--Bagian color digunakan untuk mengatur warna teks-->
+    <!--Bagian marque digunakan sebagai selektor untuk elemen dengan teks berjalan-->
+    <!--Bagian font-weight digunakan untuk mengatur ketebalan teks-->
+    <!--Bagian font-size digunakan untuk mengatur ukuran teks-->
+    <!--Bagian text-shadow digunakan untuk memberi bayangan teks supaya teks lebih terlihat-->
+    <!--Bagian .judul h1 digunakan sebagai judul utama besar-->
+    <!--Bagian .judul h2 digunakan sebagai subjudul-->
+    <!--Bagian .list digunakan untuk mengatur area-->
+    <!--Bagian .list ul digunakan untuk menghapus bullet dan margin bawaan daftar-->
+    <!--Bagian .list il digunalan untuk mengatur setiap item menu-->
+    <!--Bagian .list li: hover digunakan untuk mengatur ketika diarahkan ke kursor maka warna akan berubah warna sebagai efek interaktif-->
+    <!--Bagian th,td digunakan untuk mengatur garis tepi hitam agar isi tidak menempel-->
+    <!--Bagian th digunakan untuk mengatur warna latar pada header tabel-->
+    <!--Bagian tr:ntr-child(even) digunakan untuk mengatur baris genap diberi warna tertentu dan untuk memberikan efek zebra striping-->
+    <!--Bagian footer digunakan untuk mengatur area yang ada pada bawah halaman-->
+    <!--Bagian .footer video digunakan untuk mengatur video pada bawah halaman-->
+
+</head>
+<!--Bagian pertama dari elemen <html> yang berfungsi untuk menyimpan informasi mengenai dokumen web-->
+
+<body>
+<!--Digunakan untuk menandai bagian utama dari dokumen HTML yang berisi semua konten yang terlihat di halaman web-->
+    <div class="contentwrapper">
+    <!--Sebagai wadah tata letak header yang membuat logo dan judul tampil rapi, seimbang, dan terpusat secara horizontal halaman-->
+        <div class="logo"><img src="Logo Banjarnegara.png" alt="Logo Banjarnegara"></div>
+        <!--Digunakan untuk wadah logo dan menampilkan logo Banjarnegara-->
+        <div class="judul">
+            <h1><b>SISTEM INFORMASI STATISTIK</b></h1>
+            <h2><i>KABUPATEN BANJARNEGARA</i></h2>
+        </div>
+        <!--Digunakan untuk wadah judul utama dan subjudul dan supaya bisa diatur melalui CSS-->
+        <!--Bagian <b> digunakan untuk menampilkan teks menjadi tebal-->
+        <!--Bagian <i> digunakan untuk membuat teks menjadi miring-->
+    </div>
+
+    <div class="marquee">
+    <!--Sebagai wadah untuk teks berjalan-->
+    <marquee behavior="scroll" direction="left" scrollamount="7">
+        ⚪ Selamat datang di Kabupaten Banjarnegara ⚪ Banjarnegara Gilar-Gilar ⚪
+    </marquee>
+    <!--Bagian marquee digunakan untuk membuat teks bergerak atau berjalan secara horizontal-->
+    <!--Bagian behavior, direction, dan scrollamount mnentukan bagaimana dan seberapa cepat teks berjalan-->
+    </div>
+
+    <div class="list-tabel-wrapper">
+    <!--Sebagai wadah utama untuk menampung menu daftar atau list dan area konten tabel-->
+        <div class="list">
+        <!--Sebagai wadah khusus untuk daftar menu navigasi yang berada di sisi kiri halaman-->
+            <ul>
+            <!--Digunakan untuk membuat daftar tidak berurutan-->
+                <li onclick="toggleContent('tabelPenduduk')">Penduduk</li>
+                <li onclick="toggleContent('geografiIklim')">Geografi dan Iklim</li>
+                <li onclick="toggleContent('pemerintahan')">Pemerintahan</li>
+                <li onclick="toggleContent('sosial')">Sosial dan Budaya</li>
+                <li onclick="toggleContent('pertanian')">Pertanian</li>
+                <li onclick="toggleContent('industri')">Industri</li>
+                <li onclick="toggleContent('pariwisata')">Pariwisata</li>
+                <li onclick="toggleContent('keuangan')">Keuangan</li>
+                <!--Digunakan untuk setiap item menu yang ada dan menampilkan kategori yang ada-->
+                <!--Bagian onclick="toggleContent digunakan untuk mengatur konten di sisi kanan yang akan ditampilkan ketika kategori yang ada dipilih"-->
+            </ul>
+        </div>
+
+
+        <div class="tabel">
+        <!--Sebagai wadah utama untuk konten tabel dan memungkinkan pengaturan tabel yang ada-->
+            <div id="tabelPenduduk" style="background-color: #cce5ff; padding: 15px; border-radius: 8px;" >
+            <!--Sebagai wadah khusus yang digunakan untuk menampilkan tabel penduduk-->
+                <table>
+                <!--Digunakan sebagai elemen untuk membuat tabel data dan menampilkan informasi secara terstruktur baris per baris dan kolom per kolom-->
+                    <h2><b>Tabel Penduduk Tahun 2024</b></h2>
+                    <!--Digunakan untuk menekankan tulisan sehingga menjadi lebih menonjol-->
+                    <tr>
+                        <th>Kecamatan</th>
+                        <th>Luas Wilayah (ha)</th>
+                        <th>Jumlah Penduduk (Ribu)</th>
+                        <th>Kepadatan Penduduk (Km²)</th>
+                    </tr>
+                    <tr><td>Susukan</td>
+                        <td>5.266</td>
+                        <td>54,3</td><td>1.030</td>
+                    </tr>
+                    <tr>
+                        <td>Purwareja Klampok</td>
+                        <td>2.187</td><td>41,8</td>
+                        <td>1.910</td>
+                    </tr>
+                    <tr>
+                        <td>Mandiraja</td>
+                        <td>5.262</td>
+                        <td>65,4</td>
+                        <td>1.243</td>
+                    </tr>
+                    <tr>
+                        <td>Purwanegara</td>
+                        <td>7.387</td>
+                        <td>64,8</td>
+                        <td>926</td>
+                    </tr>
+                    <tr>
+                        <td>Bawang</td>
+                        <td>5.521</td>
+                        <td>56,0</td>
+                        <td>1.013</td>
+                    </tr>
+                    <tr>
+                        <td>Banjarnegara</td>
+                        <td>2.624</td>
+                        <td>68,8</td>
+                        <td>2.621</td>
+                    </tr>
+                    <tr>
+                        <td>Pagedongan</td>
+                        <td>8.055</td>
+                        <td>35,3</td>
+                        <td>439</td>
+                    </tr>
+                    <tr>
+                        <td>Sigaluh</td>
+                        <td>3.956</td>
+                        <td>31,2</td>
+                        <td>788</td>
+                    </tr>
+                    <tr>
+                        <td>Madukara</td>
+                        <td>4.820</td>
+                        <td>43,9</td>
+                        <td>910</td>
+                    </tr>
+                    <tr>
+                        <td>Banjarmangu</td>
+                        <td>4.636</td>
+                        <td>43,4</td>
+                        <td>936</td>
+                    </tr>
+                    <tr>
+                        <td>Wanadadi</td>
+                        <td>2.827</td>
+                        <td>29,3</td>
+                        <td>1.037</td>
+                    </tr>
+                    <tr>
+                        <td>Rakit</td>
+                        <td>3.245</td>
+                        <td>47,6</td>
+                        <td>1.467</td>
+                    </tr>
+                    <tr>
+                        <td>Punggelan</td>
+                        <td>10.284</td>
+                        <td>75,0</td>
+                        <td>729</td>
+                    </tr>
+                    <tr>
+                        <td>Karangkobar</td>
+                        <td>3.907</td>
+                        <td>30,4</td>
+                        <td>778</td>
+                    </tr>
+                    <tr>
+                        <td>Pagentan</td>
+                        <td>4.619</td>
+                        <td>36,4</td>
+                        <td>788</td>
+                    </tr>
+                    <tr>
+                        <td>Pejawaran</td>
+                        <td>5.225</td>
+                        <td>42,1</td>
+                        <td>806</td>
+                    </tr>
+                    <tr>
+                        <td>Batur</td>
+                        <td>4.717</td>
+                        <td>39,1</td>
+                        <td>829</td>
+                    </tr>
+                    <tr>
+                        <td>Wanayasa</td>
+                        <td>8.201</td>
+                        <td>47,3</td>
+                        <td>577</td>
+                    </tr>
+                    <tr>
+                        <td>Kalibening</td>
+                        <td>8.378</td>
+                        <td>42,3</td>
+                        <td>505</td>
+                    </tr>
+                    <tr>
+                        <td>Pandanarum</td>
+                        <td>5.856</td>
+                        <td>20,3</td>
+                        <td>347</td>
+                    </tr>
+                    <!--Bagian <tr> digunakan untuk membuat baris dalam tabel-->
+                    <!--Bagian <th> digunakan untuk menampilkan nama kolom yang ada-->
+                    <!--Bagian <td> digunakan untuk menampilkan informasi dari masing-masing kolom-->
+                </table>
+            </div>
+
+        
+        <div id="geografiIklim" style="background-color: #cce5ff; padding: 15px; border-radius: 8px;">
+        <!--Sebagai wadah khusus yang digunakan untuk menampilkan geografi dan iklim-->    
+            <h2><b>Geografi</b></h2>
+            <!--Sebagai sub judul-->
+            <div style="text-align: center; margin: 20px 0;">
+                <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63375.23303786811!2d109.62493993377455!3d-7.390855714951469!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6fbd2b4c983c33%3A0x3027a76e352b480!2sBanjarnegara%2C%20Banjarnegara%20Sub-District%2C%20Banjarnegara%20Regency%2C%20Central%20Java!5e0!3m2!1sen!2sid!4v1730000000000!5m2!1sen!2sid" 
+                width="1050px" 
+                height="300px" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+                <!--Digunakan untuk menampilkan Google Maps embed lokasi Banjarnegara secara interaktif-->
+            </div>
+                <p>Kabupaten Banjarnegara merupakan kabupaten yang terletak di bagian barat Provinsi Jawa Tengah dengan koordinat geografis antara 7°12' - 7°31' Lintang Selatan dan 109°29' - 109°45' Bujur Timur. Kabupaten Banjarnegara berbatasan dengan Kabupaten Pekalongan dan Kabupaten Batang di sebelah Utara, Kabupaten Wonosobo di sebelah Timur, Kabupaten Kebumen di sebelah Selatan, dan Kabupaten Banyumas serta Kabupaten Purbalingga di sebelah Barat.Secara topografi, Banjarnegara memiliki kondisi wilayah yang bergelombang hingga berbukit dan pegunungan, terutama di bagian utara dan timur yang merupakan bagian dari Dataran Tinggi Dieng dengan ketinggian mencapai lebih dari 2.000 meter di atas permukaan laut. Sementara itu, bagian selatan memiliki bentang alam dataran rendah yang dimanfaatkan untuk kegiatan pertanian, permukiman, dan industri kecil. Luas wilayah Kabupaten Banjarnegara mencapai sekitar 106.970 hektar (1.069,70 km²) yang terbagi dalam 20 kecamatan. Bentuk lahannya yang beragam menjadikan wilayah ini kaya akan sumber daya alam seperti lahan pertanian, sumber air, dan potensi wisata alam pegunungan.  </p>
+                <!--Digunakan untuk menampilkan deskripsi sub judul-->
+            <h2><b>Iklim</b></h2>
+            <!--Sebagai sub judul-->
+                <p>Kabupaten Banjarnegara beriklim tropis basah dengan dua musim, yaitu musim hujan dan musim kemarau. Musim hujan umumnya terjadi antara bulan Oktober hingga April dan musim kemarau umumnya terjadi antara bulan Mei hingga September. Rata-rata curah hujan tahunan berkisar antara 2.000 - 3.000 mm per tahun, dengan suhu udara harian berkisar antara 20°C - 32°C di dataran rendah dan bisa mencapai 12°C - 15°C di wilayah pegunungan Dieng. Kondisi geografi dan iklim tersebut sangat mendukung sektor pertanian, perkebunan, dan pariwisata yang menjadi potensi utama Kabupaten Banjarnegara. </p>
+                <!--Digunakan untuk menampilkan deskripsi sub judul-->
+            </div>
+
+            <div id="pemerintahan" style="background-color: #cce5ff; padding: 15px; border-radius: 8px;">
+            <!--Sebagai wadah khusus yang digunakan untuk menampilkan pemerintahan--> 
+                <h2><b>Pemerintahan</b></h2>
+                <!--Sebagai sub judul-->
+                <p>Pemerintahan di Kabupaten Banjarnegara saat ini berjalan dengan struktur yang mengikuti sistem pemerintahan daerah di Indonesia, di mana kepala daerah dipimpin oleh seorang bupati dan wakil bupati. Pemerintah daerah berfokus pada peningkatan pelayanan publik, pengelolaan pembangunan wilayah, serta penguatan tata kelola yang transparan dan akuntabel. Kabupaten Banjarnegara terdiri dari sejumlah kecamatan yang menjadi wilayah administratif, masing-masing dipimpin oleh camat yang berperan dalam pelaksanaan kebijakan pemerintah daerah di tingkat lokal. Pemerintah kabupaten juga aktif mengembangkan program pembangunan berbasis masyarakat, seperti peningkatan infrastruktur, pemberdayaan ekonomi lokal, dan pelayanan sosial. Selain itu, koordinasi antara pemerintah daerah dan lembaga legislatif daerah berjalan untuk mendukung terciptanya kebijakan yang pro rakyat. Upaya digitalisasi pelayanan publik dan transparansi anggaran juga terus dilakukan agar kinerja pemerintahan semakin efektif dan mudah diakses oleh masyarakat. </p>
+                <!--Digunakan untuk menampilkan deskripsi sub judul-->
+                <p style="margin: 0; font-size: 20px; font-weight: bold; ">
+                    Profil Bupati Kabupaten Banjarnegara:
+                </p>
+            <div style="
+                display: flex; 
+                align-items: flex-start;  /* sejajarkan bagian atas */
+                gap: 20px; 
+                margin-top: 15px;
+                justify-content: center;">
+                <img src="Bupati.png" alt="Bupati" 
+                style="width: 250px; height: auto; border-radius: 10px; border: 2px solid #000;">
+                <div style="text-align: left;">
+                <p style="margin: 0; font-size: 18px; ">
+                <b>Dr. Hj. Amalia Desiana, S.E., M.Si.</b>
+                </p>
+                <p style="margin: 5px 0 0 0;">
+                Dikenal sebagai sosok pemimpin yang tegas, visioner, dan dekat dengan masyarakat. Ia memiliki latar belakang birokrasi yang kuat serta pengalaman panjang di pemerintahan, yang menjadikannya memahami berbagai persoalan daerah secara mendalam. Dalam kepemimpinannya, Bu Amalia berfokus pada peningkatan kualitas hidup masyarakat melalui pembangunan di sektor pendidikan, kesehatan, dan ekonomi rakyat. Ia juga menaruh perhatian besar terhadap pemberdayaan perempuan, pengembangan usaha mikro kecil menengah (UMKM), serta pelestarian lingkungan dan potensi lokal Banjarnegara. Bu Amalia dikenal aktif turun langsung ke lapangan untuk memantau pelaksanaan program pemerintah serta mendengarkan aspirasi masyarakat. Gaya kepemimpinannya yang komunikatif dan terbuka menjadikannya sosok yang dihormati dan dicintai oleh banyak kalangan. Di bawah kepemimpinannya, Kabupaten Banjarnegara diharapkan semakin maju, berdaya saing, dan sejahtera.
+                </p>
+                <!--Digunakan untuk menampilkan gambar dan mengatur teks supaya berada di samping foto-->
+            </div>
+            </div>
+            </div>
+
+            <div id="sosial" style="background-color: #cce5ff; padding: 15px; border-radius: 8px;">
+            <!--Sebagai wadah khusus yang digunakan untuk menampilkan sosial--> 
+                <h2><b>Sosial</b></h2>
+                <!--Sebagai sub judul-->
+                <div style="text-align: center; margin-top: 15px;">
+                <img src="Sosial.jpg" alt="Sosial" 
+                style="width: 400px; height: auto; border-radius: 10px; border: 2px solid #000;">
+                <!--Digunakan untuk menampilkan gambar dan mengatur tampilan gambar-->
+            </div>
+                <p>Kegiatan sosial di Kabupaten Banjarnegara mencerminkan semangat gotong royong dan kepedulian masyarakat terhadap lingkungan serta sesama. Warga Banjarnegara masih aktif melakukan kegiatan bersama seperti kerja bakti membersihkan lingkungan, memperbaiki jalan desa, dan membangun fasilitas umum. Berbagai kegiatan sosial juga dijalankan melalui organisasi masyarakat seperti karang taruna, PKK, dan posyandu yang berperan dalam meningkatkan kesejahteraan keluarga, kesehatan, dan pendidikan masyarakat. Selain itu, kegiatan keagamaan seperti pengajian, santunan anak yatim, serta bakti sosial menjadi bagian penting dalam kehidupan sosial warga. Pemerintah daerah turut mendukung dengan program bantuan sosial dan pemberdayaan ekonomi masyarakat agar taraf hidup warga semakin meningkat. </p>
+                <!--Digunakan untuk menampilkan deskripsi sub judul-->
+                <h2><b>Budaya</b></h2>
+                 <!--Sebagai sub judul-->
+                <div style="text-align: center; margin-top: 15px;">
+            <img src="budaya.jpg" alt="budaya" 
+            style="width: 400px; height: auto; border-radius: 10px; border: 2px solid #000;">
+            <!--Digunakan untuk menampilkan gambar dan mengatur tampilan gambar-->
+            </div>
+                <p>Kegiatan budaya di Kabupaten Banjarnegara memiliki kekayaan tradisi yang masih dijaga hingga saat ini. Berbagai kesenian tradisional seperti Rampak Kendang, Lengger Lanang, Ebeg atau kuda lumping, dan Wayang Kulit masih sering dipentaskan pada acara adat maupun festival daerah. Upacara adat seperti sedekah bumi dan ruwatan desa tetap dilestarikan sebagai wujud rasa syukur atas hasil panen dan keselamatan masyarakat. Kerajinan lokal seperti batik Gumelem, anyaman bambu, dan olahan tangan lainnya menjadi bagian dari identitas daerah. Kuliner khas seperti dawet ayu juga menjadi simbol budaya yang dikenal luas hingga luar daerah. Kegiatan sosial dan budaya tersebut menunjukkan kuatnya rasa kebersamaan, kepedulian, serta kebanggaan masyarakat Banjarnegara terhadap warisan lokalnya.</p>
+                <!--Digunakan untuk menampilkan deskripsi sub judul-->
+            </div>
+
+            <div id="pertanian" style="background-color: #cce5ff; padding: 15px; border-radius: 8px;">
+            <!--Sebagai wadah khusus yang digunakan untuk menampilkan pertanian--> 
+                <h2><b>Pertanian</b></h2>
+                 <!--Sebagai sub judul-->
+                <div style="text-align: center; margin-top: 15px;">
+                <img src="tani.jpg" alt="tani" 
+                style="width: 400px; height: auto; border-radius: 10px; border: 2px solid #000;">
+                <!--Digunakan untuk menampilkan gambar dan mengatur tampilan gambar-->
+            </div>
+                <p>Sektor pertanian di Kabupaten Banjarnegara menjadi salah satu penopang utama perekonomian daerah. Sebagian besar penduduk bekerja di bidang pertanian, baik sebagai petani pemilik lahan maupun buruh tani. Kondisi geografis Banjarnegara yang didominasi oleh dataran tinggi dan lereng pegunungan sangat mendukung untuk budidaya berbagai jenis tanaman, terutama hortikultura seperti kentang, kubis, wortel, dan bawang daun yang banyak dihasilkan di kawasan dataran tinggi Dieng. Di wilayah dataran rendah, kegiatan pertanian padi dan palawija juga berkembang dengan dukungan sistem irigasi yang cukup baik. Hasil panen pertanian tidak hanya dimanfaatkan untuk kebutuhan lokal, tetapi juga didistribusikan ke berbagai daerah lain di Jawa Tengah. Pemerintah daerah terus berupaya meningkatkan produktivitas sektor pertanian melalui pelatihan bagi petani, modernisasi alat dan teknologi pertanian, serta penerapan praktik pertanian berkelanjutan yang ramah lingkungan untuk menjaga kualitas lahan dan hasil panen.  </p>
+                <!--Digunakan untuk menampilkan deskripsi sub judul-->
+            </div>
+
+            <div id="industri" style="background-color: #cce5ff; padding: 15px; border-radius: 8px;">
+            <!--Sebagai wadah khusus yang digunakan untuk menampilkan industri--> 
+                <h2><b>Industri</b></h2>
+                <!--Sebagai sub judul-->
+                <div style="text-align: center; margin-top: 15px;">
+                <img src="indus.jpeg" alt="indus" 
+                style="width: 400px; height: auto; border-radius: 10px; border: 2px solid #000;">
+                <!--Digunakan untuk menampilkan gambar dan mengatur tampilan gambar-->
+            </div>
+                <p>Sektor industri di Kabupaten Banjarnegara berkembang secara bertahap dan berperan penting dalam mendukung perekonomian daerah. Industri yang tumbuh di wilayah ini didominasi oleh industri kecil dan menengah, seperti pengolahan makanan, kerajinan bambu, batik, mebel kayu, serta olahan hasil pertanian dan perkebunan. Kegiatan industri umumnya tersebar di wilayah perkotaan seperti Kecamatan Banjarnegara, Purwareja Klampok, dan Mandiraja, yang memiliki akses transportasi dan infrastruktur lebih memadai. Kehadiran sentra-sentra industri ini membantu membuka lapangan kerja bagi masyarakat dan meningkatkan nilai tambah dari produk lokal. Pemerintah daerah juga mendorong pengembangan kawasan industri berbasis potensi lokal dengan memberikan pelatihan kewirausahaan, bantuan modal, dan promosi produk unggulan. Dukungan terhadap industri kreatif dan usaha mikro turut menjadi fokus dalam meningkatkan daya saing ekonomi daerah secara berkelanjutan.  </p>
+                <!--Digunakan untuk menampilkan deskripsi sub judul-->
+            </div>
+
+            <div id="pariwisata" style="background-color: #cce5ff; padding: 15px; border-radius: 8px;">
+            <!--Sebagai wadah khusus yang digunakan untuk menampilkan pariwisata--> 
+                <h2><b>Pariwisata</b></h2>
+                <!--Sebagai sub judul-->
+                <div style="text-align: center; margin-top: 15px;">
+                <img src="pariwisata.jpg" alt="pariwisata" 
+                style="width: 400px; height: auto; border-radius: 10px; border: 2px solid #000;">
+                <!--Digunakan untuk menampilkan gambar dan mengatur tampilan gambar-->
+            </div>
+                <p>Sektor pariwisata di Kabupaten Banjarnegara menjadi salah satu andalan dalam pembangunan ekonomi daerah. Wilayah ini memiliki kekayaan alam yang beragam, mulai dari pegunungan, perbukitan, hingga sumber air panas yang menjadi daya tarik utama bagi wisatawan. Dataran Tinggi Dieng merupakan destinasi paling terkenal dengan panorama alam, budaya, dan situs bersejarah seperti Candi Arjuna, Kawah Sikidang, Telaga Warna, serta tradisi khas masyarakat setempat. Selain kawasan Dieng, Banjarnegara juga memiliki objek wisata lain seperti Curug Pitu, Waduk Mrica, dan berbagai agrowisata yang tersebar di sejumlah kecamatan. Potensi wisata alam ini didukung oleh kegiatan seni budaya dan kuliner tradisional yang memperkaya pengalaman wisatawan.Pemerintah daerah terus berupaya mengembangkan sektor pariwisata melalui peningkatan infrastruktur, promosi digital, dan pemberdayaan masyarakat sekitar kawasan wisata agar mampu berperan aktif dalam pengelolaan dan pelestarian lingkungan wisata yang berkelanjutan.   </p>
+                <!--Digunakan untuk menampilkan deskripsi sub judul-->
+            </div>
+
+            <div id="keuangan" style="background-color: #cce5ff; padding: 15px; border-radius: 8px;">
+            <!--Sebagai wadah khusus yang digunakan untuk menampilkan keuangan-->
+                <h2><b>Tabel Pendapatan Asli Daerah (PAD) Kabupaten Banjarnegara Tahun 2025</b></h2>
+                <!--Sebagai sub judul-->
+                <table>
+                    <tr>
+                        <th>Nama Data</th>
+                        <th>Nilai</th>
+                    </tr>
+                    <tr>
+                    <td>Lain-Lain PAD yang Sah</td>
+                        <td>13,83</td>
+                    </tr>
+                     <tr>
+                        <td>Hasil Pengelolaan Kekayaan Daerah yang Dipisahkan</td>
+                        <td>12,49</td>
+                    </tr>
+                    <tr>
+                        <td>Retribusi Daerah</td>
+                        <td>121,11</td>
+                    </tr>
+                    <tr>
+                        <td>Pajak Daerah</td>
+                        <td>84,16</td>
+                    </tr>
+                    <!--Bagian <tr> digunakan untuk membuat baris dalam tabel-->
+                    <!--Bagian <td> digunakan untuk menampilkan informasi dari masing-masing kolom-->
+                </table>
+                <p>Kondisi keuangan di Kabupaten Banjarnegara menunjukkan perkembangan yang stabil dalam beberapa tahun terakhir. Pendapatan asli daerah (PAD) terus mengalami peningkatan seiring dengan optimalisasi sektor pajak daerah, retribusi, serta pengelolaan aset daerah. Selain itu, dukungan dana transfer dari pemerintah pusat juga menjadi sumber utama dalam pembiayaan berbagai program pembangunan dan pelayanan publik. Belanja daerah difokuskan pada sektor-sektor prioritas seperti pendidikan, kesehatan, infrastruktur, dan pemberdayaan ekonomi masyarakat. Pemerintah daerah berupaya menjaga keseimbangan antara belanja rutin dan belanja modal agar pertumbuhan ekonomi tetap berkelanjutan. Investasi di sektor swasta mulai menunjukkan peningkatan, terutama pada bidang perdagangan, pariwisata, dan industri kecil menengah. Upaya transparansi dan efisiensi dalam pengelolaan anggaran juga terus ditingkatkan untuk mendorong kepercayaan publik serta memperkuat kemandirian fiskal daerah.  </p>
+                <!--Digunakan untuk menampilkan deskripsi sub judul-->
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+    <!--Sebagai wadah utama untuk bagian footer halaman-->
+        <div class="video">
+        <!--Sebagai wadah khusus untuk menempatkan elemen video dan agar video dapat disesuaikan-->
+        <video autoplay muted loop>
+        <!--Bagian autoplay digunakan untuk mengatur supaya video akan langsung diputar saat halaman dibuka-->
+        <!--Bagian muted digunakan untuk mengatur supaya video diputar tanpa suara-->
+        <!--Bagian loop digunakan untuk mengatur supata video diputar berulang-ulang dan terus-menerus setelah selesai-->
+        <source src="Banjarnegara.mp4" type="video/mp4">
+        <!--Menentukan file video yang akan diputar dan jenis formatnya-->
+        </video>
+    </div>
+
+    <div class="footer">
+    <!--Sebagai wadah utama footer halaman yang berisi informasi tambahan-->
+        <img src="Alun alun.jpg" alt="Alun alun Banjarnegara">
+        <!--Menampilkan gambar-->
+        <h4><i>Banjarnegara Gilar-Gilar</i></h4>
+        <!--Menampilkan slogan atau tagline daerah dengan huruf miring-->
+        <h4>Pemerintah Kabupaten Banjarnegara</h>
+        <h5>Jl. Dipayuda No.1, Banjarnegara, Jawa Tengah 53415</h5>
+        <h5>Telp. (0286) 591024 | Email: info@banjarnegarakab.go.id</h5>
+        <!--Memberikan tulisan mengenai informasi tambahan-->
+    </div>
+    </div>
+    
+    <script>
+         window.onload = function() {
+        const contents = [
+            'tabelPenduduk',
+            'geografiIklim',
+            'pemerintahan',
+            'sosial',
+            'pertanian',
+            'industri',
+            'pariwisata',
+            'keuangan'
+        ];
+    
+        contents.forEach(id => {
+            document.getElementById(id).style.display = 'none';
+        });
+        
+        document.getElementById('tabelPenduduk').style.display = 'block';
+        };
+
+        function toggleContent(id) {
+            const contents = [
+                'tabelPenduduk',
+                'geografiIklim',
+                'pemerintahan',
+                'sosial',
+                'pertanian',
+                'industri',
+                'pariwisata',
+                'keuangan'
+            ];
+            contents.forEach(contentId => {
+                document.getElementById(contentId).style.display = (contentId === id) ? 'block' : 'none';
+            });
+        }
+    </script>
+    <!--Fungsi yang dijalankan ketika halaman selesai dimuat-->
+    <!--Bagian qindow.onload = function digunakan sebagai fungsi yang dijalankan otomatis ketika seluruh halaman selesai dimuat dan digunakan untuk memastikan elemen-elemen HTML sudah ada sebelum diubah tampilannya-->
+    <!--Bagian function toggleContent(id) digunakan sebagai fungsi untuk berpindah antar bagian konten-->
+</body>
+</html>
